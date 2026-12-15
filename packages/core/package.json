@@ -1,6 +1,6 @@
 {
   "name": "@lnai/core",
-  "version": "0.6.92",
+  "version": "0.6.93",
   "description": "Core library for LNAI - unified AI config management",
   "type": "module",
   "license": "MIT",
@@ -50,14 +50,14 @@
   },
   "dependencies": {
     "gray-matter": "^4.0.3",
-    "zod": "^4.4.3"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@lnai/typescript-config": "workspace:*",
-    "@types/node": "^26.2.0",
-    "eslint": "^10.8.1",
-    "tsup": "^8.5.1",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "tsup": "^9.0.0",
     "typescript": "^6.0.3",
-    "vitest": "^4.1.11"
+    "vitest": "^5.1.2"
   }
 }
