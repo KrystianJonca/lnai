@@ -13,12 +13,12 @@
     "clean": "rm -rf dist .turbo .astro"
   },
   "dependencies": {
-    "@astrojs/starlight": "^0.40.0",
-    "astro": "^6.4.6",
-    "sharp": "^0.35.3"
+    "@astrojs/starlight": "^0.43.3",
+    "astro": "~7.4.0",
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
-    "eslint": "^10.8.1",
+    "eslint": "^10.17.0",
     "typescript": "^6.0.3"
   }
 }
