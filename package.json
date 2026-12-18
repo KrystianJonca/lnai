@@ -28,7 +28,7 @@
     "lnai": "^0.6.92",
     "prettier": "^3.10.3",
     "turbo": "^2.11.14",
-    "typescript": "^6.0.3"
+    "typescript": "^7.0.2"
   },
   "packageManager": "pnpm@10.28.1",
   "pnpm": {
