@@ -37,6 +37,11 @@ export function groupRulesByDirectory(
 
   for (const rule of rules) {
     for (const pathGlob of rule.frontmatter.paths) {
+      // An exclusion such as "!src/legacy/**" names no directory to write into
+      if (pathGlob.startsWith("!")) {
+        continue;
+      }
+
       const dir = getDirFromGlob(pathGlob);
 
       if (!rulesMap.has(dir)) {

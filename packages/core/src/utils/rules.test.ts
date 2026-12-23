@@ -94,4 +94,20 @@ describe("groupRulesByDirectory", () => {
 
     expect(result.get("src")).toEqual(["## rules/repeat.md\n\nRepeat\n"]);
   });
+
+  it("does not create directories for negated globs", () => {
+    const rules: MarkdownFile<RuleFrontmatter>[] = [
+      {
+        path: "rules/src.md",
+        frontmatter: {
+          paths: ["src/**/*.ts", "!src/legacy/**"],
+        },
+        content: "Src",
+      },
+    ];
+
+    const result = groupRulesByDirectory(rules);
+
+    expect([...result.keys()]).toEqual(["src"]);
+  });
 });
