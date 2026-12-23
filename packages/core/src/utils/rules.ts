@@ -7,8 +7,15 @@ import type { MarkdownFile, RuleFrontmatter } from "../types/index";
  * E.g. "apps/cli/**\\/*.ts" -> "apps/cli"
  */
 export function getDirFromGlob(glob: string): string {
-  const cleanPath = glob.replace(/(\*\*|\*|\{.*,.*\}).*$/, "");
-  const dir = cleanPath.replace(/\/$/, "");
+  const wildcard = glob.search(/[*?]|\{.*,.*\}/);
+
+  if (wildcard !== -1) {
+    // A segment such as "Button*.tsx" is not a directory, so drop all of it
+    const slash = glob.lastIndexOf("/", wildcard);
+    return slash > 0 ? glob.slice(0, slash) : ".";
+  }
+
+  const dir = glob.replace(/\/$/, "");
 
   if (dir === glob) {
     const dirname = path.dirname(dir);

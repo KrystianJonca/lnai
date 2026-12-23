@@ -15,6 +15,22 @@ describe("getDirFromGlob", () => {
     expect(getDirFromGlob("src/")).toBe("src");
   });
 
+  it("drops the whole segment when a wildcard is inside a name", () => {
+    expect(getDirFromGlob("src/components/Button*.tsx")).toBe("src/components");
+    expect(getDirFromGlob("tests/test_*.py")).toBe("tests");
+    expect(getDirFromGlob("apps/web/vite.config.*")).toBe("apps/web");
+    expect(getDirFromGlob("src/index.{ts,tsx}")).toBe("src");
+    expect(getDirFromGlob("src/v?/index.ts")).toBe("src");
+    expect(getDirFromGlob("packages/app-*/src/**")).toBe("packages");
+    expect(getDirFromGlob("Button*.tsx")).toBe(".");
+  });
+
+  it("keeps dots and brackets in directory names", () => {
+    expect(getDirFromGlob("apps/web.app/**/*.ts")).toBe("apps/web.app");
+    expect(getDirFromGlob(".github/workflows/*.yml")).toBe(".github/workflows");
+    expect(getDirFromGlob("app/[id]/page.tsx")).toBe("app/[id]");
+  });
+
   it("returns parent directory for explicit file paths", () => {
     expect(getDirFromGlob("packages/core/src/index.ts")).toBe(
       "packages/core/src"
