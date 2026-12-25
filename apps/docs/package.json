@@ -13,8 +13,8 @@
     "clean": "rm -rf dist .turbo .astro"
   },
   "dependencies": {
-    "@astrojs/starlight": "^0.43.3",
-    "astro": "~7.4.0",
+    "@astrojs/starlight": "^0.43.4",
+    "astro": "~7.5.3",
     "sharp": "^0.35.6"
   },
   "devDependencies": {

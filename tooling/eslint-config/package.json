@@ -10,9 +10,9 @@
   "dependencies": {
     "@eslint/js": "^10.0.1",
     "@typescript-eslint/eslint-plugin": "^8.76.0",
-    "@typescript-eslint/parser": "^8.76.0",
+    "@typescript-eslint/parser": "^8.77.0",
     "eslint-plugin-simple-import-sort": "^14.0.0",
-    "globals": "^17.15.0"
+    "globals": "^17.15.1"
   },
   "peerDependencies": {
     "eslint": "^10.0.0",
